@@ -1,0 +1,2 @@
+// 헤더, 본문, 푸터의 좌우 끝을 맞추는 공통 폭 (1280px, 패딩 포함)
+export const container = "mx-auto w-full max-w-7xl px-4 sm:px-8";

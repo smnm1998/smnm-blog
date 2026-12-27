@@ -1,28 +1,29 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { MonitorIcon, SunIcon, MoonIcon } from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
+import { StateIcon } from "@/components/ui/state-icon";
 
 const options = [
   {
     value: "system",
     label: "시스템 설정",
-    Icon: Monitor,
+    icon: MonitorIcon,
     color: "hover:text-foreground has-checked:text-foreground",
     position: "translate-x-0",
   },
   {
     value: "light",
     label: "라이트",
-    Icon: Sun,
+    icon: SunIcon,
     color: "hover:text-sun has-checked:text-sun",
     position: "translate-x-full",
   },
   {
     value: "dark",
     label: "다크",
-    Icon: Moon,
+    icon: MoonIcon,
     color: "hover:text-moon has-checked:text-moon",
     position: "translate-x-[200%]",
   },
@@ -63,7 +64,7 @@ export function ThemeSwitcher() {
           className={`${styles.indicator} ${selected.position}`}
         />
       )}
-      {options.map(({ value, label, Icon, color }) => (
+      {options.map(({ value, label, icon, color }) => (
         <label
           key={value}
           className={`${styles.option} ${color}`}
@@ -77,7 +78,11 @@ export function ThemeSwitcher() {
             onChange={() => setTheme(value)}
             className="sr-only"
           />
-          <Icon aria-hidden className={styles.icon} />
+          <StateIcon
+            icon={icon}
+            active={selected?.value === value}
+            className={styles.icon}
+          />
           <span className="sr-only">{label}</span>
         </label>
       ))}
