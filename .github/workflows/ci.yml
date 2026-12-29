@@ -44,3 +44,11 @@ jobs:
       - run: pnpm format:check
       - run: pnpm check
       - run: pnpm build
+  # 배포할 이미지를 빌드하고 실제로 띄워 봄
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/api/Dockerfile -t smnm-api .
+      - run: bash apps/api/scripts/smoke-image.sh smnm-api

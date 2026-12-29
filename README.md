@@ -25,6 +25,13 @@ cp apps/api/.env.example apps/api/.env
 pnpm dev
 ```
 
+api를 배포용 이미지로 만들어 확인하려면 저장소 루트에서 실행합니다. 두 번째 명령은 이미지를 띄워 응답과 종료 코드를 확인하고 정리합니다. CI도 같은 명령을 씁니다.
+
+```bash
+docker build -f apps/api/Dockerfile -t smnm-api .
+bash apps/api/scripts/smoke-image.sh smnm-api
+```
+
 ## 문서
 
 - [로드맵](docs/roadmap.md)
