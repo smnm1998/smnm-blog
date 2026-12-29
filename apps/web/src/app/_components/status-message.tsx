@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const styles = {
   box: "flex flex-col items-center py-20 text-center",
