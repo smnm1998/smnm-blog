@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | W0 | 12/11 ~ 12/13 | 하네스 0단계 (`/feature`, `/today`, `/review` 스킬, 기능 명세 템플릿, 소스 작성 차단 hook) | 하네스 엔지니어링 | – |
 | W1 | 12/14 ~ 12/20 | **기반 세팅**: git 저장소, 모노레포(Turborepo + pnpm), 린트/포맷/husky, Docker Compose(PG dev/test), Nest + Prisma 뼈대, 전역 예외 필터(RFC 9457), env 검증, `pnpm check` + CI, Next 공통 레이아웃 + 디자인 토큰 + 테마 토글. 주 말에 **ERD** | 모노레포 구조, Nest 모듈/DI, 예외 필터 | v0.1.0 |
-| W2 | 12/21 ~ 12/27 | **글 조회 + 첫 배포**: 글/태그/시리즈 API(DTO 검증, Swagger), 목록/상세 RSC, 마크다운 파이프라인(shiki, TOC 플러그인), ISR. Dockerfile(turbo prune) → Railway, Vercel에 **기본 주소로 배포** | RSC, ISR, unified, 멀티 스테이지 Docker | v0.2.0 |
+| W2 | 12/21 ~ 12/27 | **첫 배포 + 글 조회**: Dockerfile(turbo prune) → Railway, Vercel에 **기본 주소로 배포**(`02`). 글/태그 API(DTO 검증, Swagger), 목록/상세 RSC, 마크다운 파이프라인(shiki, TOC 플러그인), ISR(`03`) | RSC, ISR, unified, 멀티 스테이지 Docker | v0.2.0 |
 | W3 | 12/28 ~ 1/3 | **인증**: GitHub OAuth, access/refresh 토큰 교체 + 재사용 감지, RolesGuard, fetch 래퍼(401 → 갱신 후 재요청), proxy.ts로 관리자 경로 보호. **1/1 도메인 구매 → 주 말에 연결**하고 배포 환경에서 쿠키 확인 | 토큰 교체, 가드, 쿠키 / CORS (면접 핵심) | v0.3.0 |
 | W4 | 1/4 ~ 1/10 | **관리자**: `/write` 에디터(CodeMirror + 미리보기), R2 이미지 업로드(presigned PUT), `/admin` 글 관리, 발행/임시저장, `revalidateTag` | 캐시 무효화, presigned URL | v0.4.0 |
 | W5 | 1/11 ~ 1/17 | **상호작용**: 댓글(cursor 무한 스크롤), 좋아요(로그인 사용자), 조회수, 검색(pg_trgm), TanStack Query | 낙관적 업데이트, raw SQL + GIN | v0.5.0 |
