@@ -18,6 +18,7 @@
 | [HTTP와 보안](http-security.md) | 출처와 CORS · preflight · 보안 헤더 · 응답 증폭 |
 | [예외와 검증](errors-validation.md) | 예외 필터 · `Error.cause` · ValidationPipe · 오류 트리와 JSON Pointer · 쿼리는 문자열 |
 | [데이터베이스](database.md) | Docker · Prisma · 접속 주소 · 커넥션 풀 · 헬스체크 · `pg_stat_activity` · 제한 시간 · raw SQL |
+| [데이터베이스 설계](database-design.md) | 정규화와 반정규화, N:M과 연결 테이블, 삭제 정책, 유니크 제약과 경쟁 상태, 인덱스 |
 | [React와 Next](react.md) | 서버와 클라이언트 컴포넌트, hydration, `useEffect`, 레이아웃과 에러 경계, 이전 값 기억 |
 | [스타일과 글꼴](css.md) | Tailwind가 클래스를 찾는 법과 `@theme`, 웹 글꼴 조각, grid의 `fr` |
 | [접근성](accessibility.md) | 랜드마크와 본문 바로가기, 현재 위치와 숨기기 |
@@ -32,6 +33,6 @@
 | **조용한 실패가 가장 위험하다** | [스크립트 이름](tooling.md), [파일 패턴](tooling.md), [CORS 옵션](modules-types.md), [볼륨 경로](database.md), [이어 붙인 클래스와 글꼴 이름](css.md) |
 | **문자열 `"false"`는 참이다** | [환경변수](node.md), [쿼리](errors-validation.md) |
 | **허용 목록이 금지 목록보다 안전하다** | [hook](tooling.md), [CORS](http-security.md), [`forbidNonWhitelisted`](errors-validation.md), [테스트 DB](testing.md) |
-| **캐시와 기본값은 확인하고 믿는다** | [Turborepo](tooling.md), [커넥션 풀](database.md), [제한 시간](database.md) |
-| **순서가 결과를 바꾼다** | [flat config](tooling.md), [클래스 필드](modules-types.md), [`instanceof`](modules-types.md), [미들웨어](nest.md), [종료](node.md), [이스케이프](errors-validation.md), [테마 스크립트와 effect](react.md) |
+| **캐시와 기본값은 확인하고 믿는다** | [Turborepo](tooling.md), [커넥션 풀](database.md), [제한 시간](database.md), [외래 키 인덱스](database-design.md) |
+| **순서가 결과를 바꾼다** | [flat config](tooling.md), [클래스 필드](modules-types.md), [`instanceof`](modules-types.md), [미들웨어](nest.md), [종료](node.md), [이스케이프](errors-validation.md), [테마 스크립트와 effect](react.md), [묶은 인덱스](database-design.md) |
 | **통과했다고 동작하는 것은 아니다** | [종료 코드](tooling.md), [테스트와 빌드](testing.md), [변이 확인](testing.md), [재생된 E2E 성공](tooling.md), [jsdom과 브라우저](testing.md), [404 주소의 hydration](react.md) |

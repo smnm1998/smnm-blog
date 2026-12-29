@@ -13,7 +13,7 @@ Next.js(프론트) + NestJS(백엔드) + PostgreSQL(Prisma) 기반 개인 기술
 | `docs/decisions.md` | 확정된 결정과 이유 (이력) |
 | `docs/ques-log.md` | `/ques` 질문 기록 + `/review` 복습 질문 (다음 날 `/today`가 다시 물음) |
 | `docs/textbook/` | 기본기 교과서. 주제별 파일 (`README.md`가 차례). 설명 + 코드 링크 + 접어 둔 면접 질문. `/review` 때 갱신 |
-| `docs/architecture/` | 기술 스택(`tech-stack.md`), 하네스 계획(`harness.md`) |
+| `docs/architecture/` | 기술 스택(`tech-stack.md`), 전체 ERD(`erd.md`), 하네스 계획(`harness.md`) |
 | `docs/conventions/` | 코드 · API 규칙 (`api.md`: 응답, 에러, 페이지네이션) |
 | `docs/design/` | 디자인 방향, 토큰, 목업 피드백 (`direction.md`) |
 | `docs/features/` | 기능 명세. 기능 하나에 문서 하나 (`NN-<이름>.md`) |
