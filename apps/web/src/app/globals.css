@@ -46,6 +46,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-code: var(--code);
+  --ease-soft: cubic-bezier(0.45, 0, 0.15, 1);
   --font-sans: "Wanted Sans Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "D2Coding", ui-monospace, monospace;
 }
