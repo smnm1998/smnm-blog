@@ -78,7 +78,6 @@ export default defineConfig(
   vitest,
   colorRules,
   importRules,
-  importRules,
   typeImports,
   {
     // 커밋 hook은 저장소 루트에서 ESLint를 실행하므로 앱 위치를 알려 줌
