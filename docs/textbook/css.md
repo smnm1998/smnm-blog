@@ -52,3 +52,23 @@ Tailwind는 소스 파일을 **글자로만 훑어서** 클래스처럼 생긴 �
 
 실제로 받는 파일의 크기와 개수다. `unicode-range`로 나뉜 조각인지, 쓰지 않는 굵기까지 받는지 확인한다. 그다음 `font-display`와 캐시 헤더를 본다.
 </details>
+
+---
+
+## 3. grid의 `fr`: 정중앙에 두기와 펼치기 (`01-7`)
+
+**코드**: [header.tsx](../../apps/web/src/app/_components/header.tsx), [nav.tsx](../../apps/web/src/app/_components/nav.tsx) (`label`)
+
+`fr`은 **남은 공간을 나누는 몫**이다.
+
+**정중앙**: `justify-between`은 요소 사이의 틈을 같게 만든다. 왼쪽 로고와 오른쪽 테마 선택의 폭이 다르면 가운데 메뉴는 화면 중앙에서 밀린다. `grid-cols-[1fr_auto_1fr]`은 양옆 칸을 같은 폭으로 만들어서 메뉴가 항상 정중앙에 온다. 폭 360px부터 1440px까지 재 보니 오차가 0px이었다.
+
+**펼치기**: `width: 0`에서 `width: auto`로는 전환 애니메이션이 되지 않는다. 글자를 grid 칸에 넣고 `0fr`에서 `1fr`로 바꾸면 폭을 몰라도 부드럽게 펼쳐진다.
+
+- 안쪽 요소에 `overflow-hidden`이 있어야 `0fr`에서 완전히 접힌다.
+- 안쪽에 `padding`을 주면 접혀도 그만큼 남는다. 간격은 `text-indent`로 줬다.
+
+<details><summary>Q. 가운데 메뉴가 화면 중앙에서 조금 밀려 있다. 왜 그럴 수 있나?</summary>
+
+`justify-between`을 썼고 양옆 요소의 폭이 다를 때다. 틈이 같아질 뿐 가운데가 맞춰지지는 않는다. 양옆 칸을 `1fr`로 같게 만들면 해결된다.
+</details>

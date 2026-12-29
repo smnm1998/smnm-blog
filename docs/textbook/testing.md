@@ -65,7 +65,7 @@ supertest는 `then`이나 `await`를 만나야 요청을 보낸다. 기다리지
 
 ---
 
-## 4. spy와 mock (`01-4`, `01-5`)
+## 4. spy와 mock (`01-4`, `01-5`, `01-7`)
 
 **코드**: [errors.e2e-spec.ts](../../apps/api/test/errors.e2e-spec.ts) (`vi.spyOn`) · [health.e2e-spec.ts](../../apps/api/test/health.e2e-spec.ts)
 
@@ -76,6 +76,8 @@ supertest는 `then`이나 `await`를 만나야 요청을 보낸다. 기다리지
 
 DB가 꺼진 상황은 mock으로 흉내 내지 않고, **아무 서버도 없는 1번 포트**에 접속하게 했다. mock은 "Prisma가 오류를 던진다"는 가정까지 내가 정하게 된다. 실제로 접속하면 그 가정도 함께 확인된다.
 
+메뉴 테스트에는 Next 라우터가 없어서 **현재 위치만** `vi.mock`으로 정해 줬다. 메뉴와 아이콘은 진짜를 쓴다. 대신 라우터가 실제로 어떤 값을 주는지는 이 테스트가 보장하지 않으므로 브라우저로 확인한다. 404 주소의 hydration 에러도 테스트는 통과하고 브라우저에서만 나왔다.
+
 <details><summary>Q. mock은 언제 쓰는 것이 맞나?</summary>
 
 외부 결제처럼 실제로 호출할 수 없거나 비용이 큰 것, 재현하기 어려운 상황에 쓴다. 쉽게 진짜로 만들 수 있으면 진짜를 쓴다. mock이 많아지면 테스트가 내 가정만 확인한다.
@@ -83,7 +85,7 @@ DB가 꺼진 상황은 mock으로 흉내 내지 않고, **아무 서버도 없�
 
 ---
 
-## 5. 변이 확인: 테스트를 테스트하기 (`01-3`~`01-5`)
+## 5. 변이 확인: 테스트를 테스트하기 (`01-3`~`01-5`, `01-7`)
 
 **코드**: [env.schema.spec.ts](../../apps/api/src/config/env.schema.spec.ts) · [assert-test-database.spec.ts](../../apps/api/test/assert-test-database.spec.ts)
 
@@ -93,6 +95,8 @@ DB가 꺼진 상황은 mock으로 흉내 내지 않고, **아무 서버도 없�
 - 테스트 DB 확인을 "주소 어딘가에 `_test`가 있는가"로 바꾸자, 사용자 이름이 `blog_test`인 주소와 `blog_test_old`가 통과해서 테스트 2개가 실패했다.
 
 **기대값은 손으로 적는다.** 구현에서 상수를 가져와 비교하면, 구현이 바뀔 때 기대값도 함께 바뀌어 아무것도 확인하지 못한다.
+
+**통과한 테스트의 제목도 읽는다.** `it.each`의 제목을 `"$from에서"`로 썼더니 `undefined`가 찍혔다. JavaScript에서는 한글도 변수 이름이 될 수 있어서 Vitest가 `from에서`를 통째로 이름으로 읽은 것이다. `%s`로 바꿔 해결했다.
 
 <details><summary>Q. 커버리지가 100%면 충분한가?</summary>
 
