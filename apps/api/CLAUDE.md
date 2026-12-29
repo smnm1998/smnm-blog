@@ -60,6 +60,14 @@ NestJS 12 백엔드. ESM, Node 26, Vitest. 공통 원칙은 루트 `CLAUDE.md`, 
 - 연결은 `onApplicationShutdown`에서 닫는다. `onModuleDestroy`는 HTTP 서버가 닫히기 전이라, 처리 중인 요청이 연결을 다시 열어 남긴다.
 - `/health`는 DB를 확인하지 않는다(서버 생존). DB 상태는 `/health/ready`만 본다. 서버는 DB가 꺼져 있어도 뜬다.
 
+## 배포 이미지
+
+- 확인: 저장소 루트에서 `docker build -f apps/api/Dockerfile -t smnm-api .` 뒤 `bash apps/api/scripts/smoke-image.sh smnm-api`. CI의 `image` job과 같다.
+- 운영 의존성은 `--prod --filter-prod api...`로 설치한다. `--filter`를 쓰면 `packages/config`의 ESLint와 Vitest까지 에러 없이 설치된다.
+- 시작 명령은 `CMD ["node", "dist/main.js"]`처럼 node를 직접 부른다. `npm`이나 셸로 띄우면 `SIGTERM`을 제대로 처리하지 못해 종료 코드가 1이나 137이 된다. 시작 전에 할 일이 있어 셸을 쓰면 마지막 명령에 `exec`를 붙인다.
+- Node, pnpm, turbo 버전을 올리면 Dockerfile도 함께 고친다(Node는 `FROM` 두 곳). 원본은 `.nvmrc`와 루트 `package.json`이다.
+- 실행에 필요한 파일이 새로 생기면 `runner` 단계에 `COPY`를 추가한다. 적지 않은 파일은 배포되지 않는다.
+
 ## 로깅
 
 - 로그는 nestjs-pino로 남긴다. `console.log`를 쓰지 않는다.

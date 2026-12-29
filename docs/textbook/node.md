@@ -106,6 +106,8 @@ Config validation error: DATABASE_URL: Invalid input: expected string, received 
 
 배포로 서버를 교체할 때 플랫폼은 옛 서버에 `SIGTERM`을 보낸다. 처리 중인 요청을 마치고 자원을 정리한 뒤 꺼지는 것이 우아한 종료다.
 
+컨테이너에서는 시작 명령에 따라 신호가 앱까지 오지 않을 수도 있다. [컨테이너와 배포 이미지](docker.md)의 PID 1 절에 있다.
+
 처리 도중에 `SIGTERM`을 보낸 결과다.
 
 | `enableShutdownHooks()` | 처리 중이던 요청 |
