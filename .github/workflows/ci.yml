@@ -44,3 +44,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm check
       - run: pnpm build
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/api/Dockerfile -t smnm-api .
+      - run: bash apps/api/scripts/smoke-image.sh smnm-api
