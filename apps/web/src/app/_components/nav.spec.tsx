@@ -1,21 +1,22 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Nav } from "./nav";
 
 // 테스트에는 Next 라우터가 없어서 현재 주소만 대신 정해줌
-vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+vi.mock("next/navigation", () => ({ useSelectedLayoutSegment: vi.fn() }));
 
-const visit = (pathname: string) =>
-  vi.mocked(usePathname).mockReturnValue(pathname);
+const visit = (segment: string | null) =>
+  vi.mocked(useSelectedLayoutSegment).mockReturnValue(segment);
 
 const currentLinks = () => screen.queryAllByRole("link", { current: true });
 
 describe("Nav", () => {
   afterEach(cleanup);
 
-  it("하위 주소에서도 해당 메뉴 하나만 현재로 표시한다", () => {
-    visit("/study/frontend");
+  it("해당 메뉴 하나만 현재로 표시한다", () => {
+    visit("study");
     render(<Nav />);
 
     expect(currentLinks()).toEqual([
@@ -24,17 +25,17 @@ describe("Nav", () => {
   });
 
   it("홈에서는 어떤 메뉴도 현재로 표시하지 않는다", () => {
-    visit("/");
+    visit(null);
     render(<Nav />);
 
     expect(currentLinks()).toEqual([]);
   });
 
   it("주소가 바뀌면 현재 표시도 옮겨 간다", () => {
-    visit("/study");
+    visit("study");
     const { rerender } = render(<Nav />);
 
-    visit("/daily");
+    visit("daily");
     rerender(<Nav />);
 
     expect(currentLinks()).toEqual([

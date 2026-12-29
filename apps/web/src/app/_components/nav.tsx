@@ -2,10 +2,9 @@
 
 import { BookOpenIcon, CoffeeIcon } from "@phosphor-icons/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useState } from "react";
 import { StateIcon } from "@/components/ui/state-icon";
-import { isCurrent } from "./is-current";
 import { pillMotion } from "./pill-motion";
 
 const menus = [
@@ -39,8 +38,8 @@ const motions = {
 };
 
 export function Nav() {
-  const pathname = usePathname();
-  const index = menus.findIndex(({ href }) => isCurrent(pathname, href));
+  const segment = useSelectedLayoutSegment();
+  const index = menus.findIndex(({ href }) => href === `/${segment}`);
 
   // 방향을 알려면 직전 메뉴가 필요해서 렌더링 중에 기억해 둠
   const [move, setMove] = useState({ from: index, to: index });
@@ -60,8 +59,8 @@ export function Nav() {
         }}
       />
       <ul className={styles.list}>
-        {menus.map(({ href, label, icon }) => {
-          const current = isCurrent(pathname, href);
+        {menus.map(({ href, label, icon }, i) => {
+          const current = i === index;
 
           return (
             <li key={href}>
