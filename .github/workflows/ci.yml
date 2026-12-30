@@ -17,21 +17,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    services:
-      # docker-compose.yml의 db-test와 같은 값으로 맞출 것(버전 계정, DB 이름, 포트)
-      db-test:
-        image: postgres:18.7
-        env:
-          POSTGRES_USER: blog
-          POSTGRES_PASSWORD: blog
-          POSTGRES_DB: blog_test
-        ports:
-          - 5433:5432
-        options: >-
-          --health-cmd "pg_isready -h 127.0.0.1 -U blog -d blog_test"
-          --health-interval 2s
-          --health-timeout 3s
-          --health-retries 15
     steps:
       - uses: actions/checkout@v7
       # setup-node의 pnpm 캐시가 pnpm을 필요로 하므로 먼저 설치
@@ -42,6 +27,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      # 로컬과 같은 파일로 테스트 DB를 띄우고 준비될 때까지 기다림
+      - run: docker compose up -d --wait db-test
       - run: pnpm check
       - run: pnpm build
   # 배포할 이미지를 빌드하고 실제로 띄워 봄
