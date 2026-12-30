@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/config/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "nodenext"
+  },
+  "include": ["railway.ts"]
+}

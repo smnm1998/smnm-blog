@@ -3,7 +3,7 @@ name: smnm-blog
 
 services:
   db:
-    image: postgres:17.12
+    image: postgres:18.7
     environment:
       POSTGRES_USER: blog
       POSTGRES_PASSWORD: blog
@@ -12,7 +12,7 @@ services:
       # 127.0.0.1을 빼면 같은 네트워크의 다른 기기에서도 접속됨
       - "127.0.0.1:5432:5432"
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U blog -d blog_dev"]
       interval: 2s
@@ -20,7 +20,7 @@ services:
       retries: 15
 
   db-test:
-    image: postgres:17.12
+    image: postgres:18.7
     environment:
       POSTGRES_USER: blog
       POSTGRES_PASSWORD: blog
@@ -28,7 +28,7 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     tmpfs:
-      - /var/lib/postgresql/data
+      - /var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U blog -d blog_test"]
       interval: 2s

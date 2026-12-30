@@ -1,4 +1,4 @@
-import { Injectable, type OnApplicationShutdown } from "@nestjs/common";
+import { Injectable, Logger, type OnApplicationShutdown } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import type { Env } from "../config/env.schema.js";
@@ -9,6 +9,8 @@ export class PrismaService
   extends PrismaClient
   implements OnApplicationShutdown
 {
+  private readonly logger = new Logger(PrismaService.name);
+
   constructor(config: ConfigService<Env, true>) {
     super({
       adapter: new PrismaPg({
@@ -23,7 +25,8 @@ export class PrismaService
     });
   }
 
-  async onApplicationShutdown(): Promise<void> {
+  async onApplicationShutdown(signal?: string): Promise<void> {
     await this.$disconnect();
+    this.logger.log(`서버 종료: DB 연결을 닫음 (${signal ?? "신호 없음"})`);
   }
 }
