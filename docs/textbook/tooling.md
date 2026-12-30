@@ -158,7 +158,7 @@ hook도 pnpm을 실행한다. 그래서 pnpm 설정에 오타가 있거나 Node 
 
 ---
 
-## 6. 종료 코드와 CI (`01-2`, `01-3`, `01-5`, `02-1`)
+## 6. 종료 코드와 CI (`01-2`, `01-3`, `01-5`, `02-1`, `02-2`)
 
 **코드**: [.github/workflows/ci.yml](../../.github/workflows/ci.yml)
 
@@ -178,6 +178,8 @@ CI 설정에서 알아 둘 것들이다.
 | `push: branches: [main]` | main에서도 실행해서 다른 PR이 읽을 캐시를 만든다 |
 | `services` + 헬스체크 | 테스트용 DB를 step보다 먼저 띄우고 준비될 때까지 기다린다. job이 끝나면 정리된다 |
 | 단계 순서 | 빨리 실패하는 것부터. 포맷 검사가 먼저, 빌드가 마지막 |
+
+**형식 검사는 뜻을 모른다.** `image: postgres:18,7`은 YAML로는 올바른 문자열이라 Prettier를 통과했다. 실제로 이미지를 만들게 하니 `invalid reference format`으로 실패했다. 로컬 검사는 이 파일을 쓰지 않아서 `pnpm check`도 통과했다.
 
 실패용 커밋을 push하고 바로 되돌리는 커밋을 push했더니 실패 결과를 볼 수 없었다. `cancel-in-progress`가 앞 실행을 취소했기 때문이다.
 

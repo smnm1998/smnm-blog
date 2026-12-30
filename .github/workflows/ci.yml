@@ -20,7 +20,7 @@ jobs:
     services:
       # docker-compose.yml의 db-test와 같은 값으로 맞출 것(버전 계정, DB 이름, 포트)
       db-test:
-        image: postgres:18,7
+        image: postgres:18.7
         env:
           POSTGRES_USER: blog
           POSTGRES_PASSWORD: blog
