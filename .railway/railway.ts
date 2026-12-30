@@ -1,12 +1,10 @@
-import { database, defineRailway, github, project, service } from "railway/iac";
+import { defineRailway, github, postgres, project, service } from "railway/iac";
 
 const SINGAPORE = "asia-southeast1-eqsg3a";
 
 export default defineRailway(() => {
-  // postgres()는 기본이 18이라 로컬, CI와 같은 17을 직접 지정
-  const db = database("Postgres", "postgres", {
-    image: "ghcr.io/railwayapp-templates/postgres-ssl:17",
-    defaultMountPath: "/var/lib/postgresql/data",
+  // postgres()는 PostgreSQL 18을 만듦. 로컬과 CI도 같은 메이저 버전으로 맞출 것
+  const db = postgres("Postgres", {
     region: SINGAPORE,
   });
 
